@@ -104,6 +104,10 @@ No `boot_app0.bin` is required because `custom_8Mb.csv` boots the `factory` part
 
 After booting for the first time, run the 4-corner touch calibration on the screen.
 
-## License
+## Credits and Upstream License
 
-Built from Bruce firmware `1.17` (`2b6ba4d4`), licensed under GNU Affero General Public License v3.0 (AGPL-3.0). See `LICENSE` and `changes.patch`.
+This repository does not claim ownership or apply a custom license. It only provides a hardware-pin fix build (`SCK` moved from `GPIO 6` to `GPIO 8`) and `changes.patch` for Bruce firmware `1.17` (`2b6ba4d4`).
+
+All firmware rights and licensing belong to the upstream project:
+- Source: https://github.com/BruceDevices/firmware
+- License: GNU Affero General Public License v3.0 (https://github.com/BruceDevices/firmware/blob/main/LICENSE)
