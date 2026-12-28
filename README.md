@@ -77,21 +77,21 @@ Two options are provided. Use one option only (do not combine both).
 
 ### Option 1: Single Merged Binary
 
-File: `option-1-merged/Bruce-esp32-c5-tft.bin`
+File: `option-1/Bruce-esp32-c5-tft.bin`
 
 | File | Offset |
 | :--- | :--- |
-| `option-1-merged/Bruce-esp32-c5-tft.bin` | `0x0` |
+| `option-1/Bruce-esp32-c5-tft.bin` | `0x0` |
 
 ### Option 2: Separate Binaries
 
-Files in `option-2-separate/`:
+Files in `option-2/`:
 
 | File | Offset |
 | :--- | :--- |
-| `option-2-separate/bootloader.bin` | `0x2000` |
-| `option-2-separate/partitions.bin` | `0x8000` |
-| `option-2-separate/firmware.bin` | `0x10000` |
+| `option-2/bootloader.bin` | `0x2000` |
+| `option-2/partitions.bin` | `0x8000` |
+| `option-2/firmware.bin` | `0x10000` |
 
 No `boot_app0.bin` is required because `custom_8Mb.csv` boots the `factory` partition at `0x10000`.
 
