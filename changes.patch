@@ -1,0 +1,68 @@
+diff --git a/boards/ESP32-C5-tft/ESP32-C5-tft.ini b/boards/ESP32-C5-tft/ESP32-C5-tft.ini
+index 183dd349..b82c64e2 100644
+--- a/boards/ESP32-C5-tft/ESP32-C5-tft.ini
++++ b/boards/ESP32-C5-tft/ESP32-C5-tft.ini
+@@ -38,7 +38,7 @@ build_flags =
+ 	-DTFT_DC=24
+ 	-DTFT_MISO=2
+ 	-DTFT_MOSI=7
+-	-DTFT_SCLK=6
++	-DTFT_SCLK=8
+ 	-DTFT_CS=23
+ 	-DSMOOTH_FONT=1
+ 	-DSPI_FREQUENCY=20000000
+@@ -81,7 +81,7 @@ build_flags =
+ 	-DCYD28_TouchR_IRQ=-1
+ 	-DCYD28_TouchR_MISO=2
+ 	-DCYD28_TouchR_MOSI=7
+-	-DCYD28_TouchR_CLK=6
++	-DCYD28_TouchR_CLK=8
+ 	-DCYD28_TouchR_CS=1
+ 
+ [env:esp32-c5-tft-ST7789-170x320]
+diff --git a/boards/ESP32-C5-tft/interface.cpp b/boards/ESP32-C5-tft/interface.cpp
+index cd8e7e70..9609cd50 100644
+--- a/boards/ESP32-C5-tft/interface.cpp
++++ b/boards/ESP32-C5-tft/interface.cpp
+@@ -51,21 +51,21 @@ void _setup_gpio() {
+     bruceConfigPins.gps_bus = {(gpio_num_t)4, (gpio_num_t)5};    // rx, tx
+     bruceConfigPins.badusb_bus = {(gpio_num_t)4, (gpio_num_t)5}; // rx, tx (CH9329)
+     // Board's default/generic SPI bus (used by drivers without their own bus, e.g. RC522-SPI)
+-    bruceConfigPins.outer_bus = {(gpio_num_t)6, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9};
+-    bruceConfigPins.PN532_bus = {(gpio_num_t)6, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9};
+-    // CC1101/NRF24/SDCARD/W5500 share the same SPI bus (sck=6, miso=2, mosi=7)
++    bruceConfigPins.outer_bus = {(gpio_num_t)8, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9};
++    bruceConfigPins.PN532_bus = {(gpio_num_t)8, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9};
++    // CC1101/NRF24/SDCARD/W5500 share the same SPI bus (sck=8, miso=2, mosi=7)
+     bruceConfigPins.CC1101_bus = {
+-        (gpio_num_t)6, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9, (gpio_num_t)8, GPIO_NUM_NC
++        (gpio_num_t)8, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9, GPIO_NUM_NC, GPIO_NUM_NC
+     }; // sck,miso,mosi,cs,gdo0,gdo2
+     bruceConfigPins.NRF24_bus = {
+-        (gpio_num_t)6, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9, (gpio_num_t)8
++        (gpio_num_t)8, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9, GPIO_NUM_NC
+     }; // sck,miso,mosi,cs(ss),ce
+     bruceConfigPins.SDCARD_bus = {
+-        (gpio_num_t)6, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)10
++        (gpio_num_t)8, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)10
+     }; // sck,miso,mosi,cs
+ #if !defined(LITE_VERSION)
+     bruceConfigPins.W5500_bus = {
+-        (gpio_num_t)6, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9, (gpio_num_t)8, GPIO_NUM_NC
++        (gpio_num_t)8, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9, GPIO_NUM_NC, GPIO_NUM_NC
+     }; // sck,miso,mosi,cs,int,rst
+ #endif
+ 
+diff --git a/patch_library_conflicts.py b/patch_library_conflicts.py
+index 0bc2943e..92053fd0 100644
+--- a/patch_library_conflicts.py
++++ b/patch_library_conflicts.py
+@@ -8,7 +8,7 @@ print("Patching library conflicts with ESP32 core...")
+ conflicts = [
+     (
+         ".pio/libdeps/*/ESP8266SAM/src/render.c",
+-        r'static void yield\(\)',
++        r'static void yield\((?:void)?\)',
+         'static void sam_yield()'
+     ),
+     (
